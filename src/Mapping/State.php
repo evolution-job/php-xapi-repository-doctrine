@@ -21,6 +21,7 @@ class State
 
     public StatementObject $agent;
 
+    /** Null or empty without registration: the storage may need a value, when it is a part of the key */
     public ?string $registrationId = null;
 
     public ?string $stateId = null;
@@ -65,7 +66,7 @@ class State
             new Activity(IRI::fromString($this->activityId)),
             $this->agent->getModel(),
             $this->stateId,
-            $this->registrationId,
+            '' === $this->registrationId ? null : $this->registrationId,
             $data,
             $this->contentType
         );

@@ -1,6 +1,11 @@
 CHANGELOG
 =========
 
+0.7.1
+-----
+
+* read an empty State registration as no registration
+
 0.7.0
 -----
 
