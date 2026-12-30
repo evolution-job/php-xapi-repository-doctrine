@@ -1,6 +1,11 @@
 CHANGELOG
 =========
 
+0.7.3
+-----
+
+* add a fingerprint of their content to the Contexts, to only share the identical ones
+
 0.7.2
 -----
 

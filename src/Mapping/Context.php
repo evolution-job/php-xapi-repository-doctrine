@@ -61,6 +61,9 @@ class Context
 
     public ?Extensions $extensions = null;
 
+    /** Null for the contexts stored before version 0.7.3: they are not shared with the new statements */
+    public ?string $fingerprint = null;
+
     public static function fromModel(ContextModel $contextModel): self
     {
         $context = new self();
@@ -138,6 +141,8 @@ class Context
         if (($contextExtensions = $contextModel->getExtensions()) instanceof \Xabbuh\XApi\Model\Extensions) {
             $context->extensions = Extensions::fromModel($contextExtensions);
         }
+
+        $context->fingerprint = ContextFingerprint::create($context);
 
         return $context;
     }
