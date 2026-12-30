@@ -39,7 +39,10 @@ class Attachment
 
     public ?string $fileUrl = null;
 
-    public ?string $content = null;
+    /**
+     * @var string|resource|null A binary column is read as a stream
+     */
+    public mixed $content = null;
 
     public static function fromModel(AttachmentModel $attachmentModel): self
     {
@@ -89,6 +92,9 @@ class Attachment
             $fileUrl = IRL::fromString($this->fileUrl);
         }
 
-        return new AttachmentModel(IRI::fromString($this->usageType), $this->contentType, $this->length, $this->sha2, LanguageMap::create($this->display), $description, $fileUrl, $this->content);
+        // From the start: the model can be read several times
+        $content = is_resource($this->content) ? stream_get_contents($this->content, offset: 0) : $this->content;
+
+        return new AttachmentModel(IRI::fromString($this->usageType), $this->contentType, $this->length, $this->sha2, LanguageMap::create($this->display), $description, $fileUrl, $content);
     }
 }

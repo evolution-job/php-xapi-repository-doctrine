@@ -1,6 +1,12 @@
 CHANGELOG
 =========
 
+0.7.2
+-----
+
+* read the content of the attachments from a binary column
+* only keep language tags in the display of the Verbs
+
 0.7.1
 -----
 

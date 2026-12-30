@@ -20,6 +20,9 @@ use Xabbuh\XApi\Model\Verb as VerbModel;
  */
 class Verb
 {
+    /** Form of an RFC 5646 language tag */
+    private const string LANGUAGE_TAG = '/^[a-z]{1,8}(?:-[a-z0-9]{1,8})*$/iD';
+
     public string $id;
 
     public int $identifier;
@@ -43,10 +46,11 @@ class Verb
         $verb->id = $verbModel->getId()->getValue();
 
         if (($display = $verbModel->getDisplay()) instanceof LanguageMap) {
-            $verb->display = [];
-
+            // Shared by all the statements of the verb: nothing else than languages
             foreach ($display->languageTags() as $languageTag) {
-                $verb->display[$languageTag] = $display[$languageTag];
+                if (1 === preg_match(self::LANGUAGE_TAG, (string) $languageTag)) {
+                    $verb->display[$languageTag] = $display[$languageTag];
+                }
             }
         }
 
